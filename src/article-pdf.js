@@ -5,8 +5,9 @@ import { photoCrop, photoPlacement } from './article-pdf-layout';
 // Take measurements after eager image decoding, before the SVG renderer can
 // reflow the grid. Use one coordinate system for the header, story and footer.
 const sections = [
- '.workspace-header', '.workspace-nav', '.reader-topline', '.article-heading',
- '.reader-aside', '.article-body > *', '.next-story', '.editorial-footer',
+ '.projection-index__title', '.projection-index__subtitle', '.language-trigger',
+ '.workspace-nav', '.bounce-sidebar__dot', '.reader-topline', '.article-heading',
+ '.reader-aside', '.article-body > *', '.next-story', '.next-story > svg', '.editorial-footer',
 ].join(',');
 
 function relativeBox(element, origin) {
@@ -53,11 +54,11 @@ async function snapshotWorkspace(workspace, exportLabel, signal) {
   const height = Math.ceil(Math.max(copy.scrollHeight, origin.height));
   const background = getComputedStyle(copy).backgroundColor;
   const boxes = [...copy.querySelectorAll(sections)].map(el => relativeBox(el, origin));
-  const photos = images.filter(img => img.matches('.reading-image__photo')).map(image => {
+  const photos = images.map(image => {
    const box = relativeBox(image, origin);
    const { objectFit, objectPosition } = getComputedStyle(image);
    const crop = photoCrop(image.naturalWidth, image.naturalHeight, box.width, box.height, objectFit, objectPosition);
-   return { image, box, crop };
+   return { image, box, crop, logo: image.matches('.projection-index__brand img') };
   });
   // Reserve the measured space, but never send the photographs through an
   // SVG data URL. This also keeps the zoom buttons out of the printed sheet.
@@ -66,24 +67,32 @@ async function snapshotWorkspace(workspace, exportLabel, signal) {
    row.style.height = rowHeight + 'px';
    row.replaceChildren();
   }
+  const navOffset = copy.querySelector('.workspace-nav').scrollLeft;
   const svg = await domToForeignObjectSvg(copy, {
    width, height, scale: 1, backgroundColor: background,
-   features: { restoreScrollPosition: true },
+   features: { restoreScrollPosition: false },
    fetch: { requestInit: { signal, cache: 'force-cache' } },
-   filter: node => !node.classList?.contains('skip-link'),
+   filter: node => !node.matches?.('.skip-link, img'),
   });
-  const embedded = [...svg.querySelectorAll('img')];
-  if (embedded.length !== images.length - photos.length || embedded.some(img => !img.src.startsWith('data:image/'))) {
-   throw new Error('Unable to embed the page artwork');
-  }
   const content = svg.querySelector('foreignObject');
+  // WebKit paints positioned descendants outside the scaled foreignObject.
+  // Keep the horizontal menu's scroll offset in normal flow instead.
+  const menu = content.querySelector('.bounce-sidebar');
+  menu.style.position = 'static';
+  menu.style.marginLeft = -navOffset + 'px';
   const nodes = [...content.querySelectorAll(sections)];
   if (nodes.length !== boxes.length) throw new Error('Incomplete article layout');
   const blocks = nodes.map((node, index) => ({node, box: boxes[index]}))
    .filter(({box}) => box.height > 0 && box.width > 0);
-  for (const {node} of blocks) {
+  for (const {node, box} of blocks) {
    // The measured rectangle already includes the effects of margins and the grid.
-   node.style.cssText += ';margin:0!important;position:static!important;box-sizing:border-box;width:100%!important;';
+   node.remove();
+   node.style.cssText += ';margin:0!important;position:static!important;transform:none!important;box-sizing:border-box;width:100%!important;';
+   if (node.matches('.projection-index__subtitle')) {
+    // The wordmark scales its single 1em line to match the Chinese title.
+    node.style.fontSize = node.style.lineHeight = box.height + 'px';
+    node.style.letterSpacing = '.06em';
+   }
   }
   content.remove();
   return { width, height, background, svg, blocks, photos };
@@ -131,7 +140,16 @@ async function renderStrip(snapshot, top, height, scale) {
    const placement = photoPlacement(photo.box, scale, offset, canvas.height);
    if (!placement) continue;
    // The canvas clips to the band. Keep the same source crop on both sides.
+   if (photo.logo) {
+    const [x, y, w, h] = placement;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x + w / 2, y + h / 2, Math.min(w, h) * .465, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.globalCompositeOperation = 'multiply';
+   }
    ctx.drawImage(photo.image, ...photo.crop, ...placement);
+   if (photo.logo) ctx.restore();
   }
   const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.96));
   if (!blob) throw new Error('Unable to render page image');
