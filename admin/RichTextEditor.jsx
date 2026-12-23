@@ -32,7 +32,7 @@ function EditorialImageView({ node, selected }) {
 const EditorialImage = Node.create({
  name: 'image', group: 'block', atom: true, draggable: true,
  addAttributes() {
-  const defaults = { type:'image', src:'', alt:'', caption:'', imageText:null, width:null, maxHeight:null, align:'center', text:'', fontSize:null, bold:false, italic:false, legacy:null };
+  const defaults = { type:'image', src:'', alt:'', caption:'', photoCredit:null, imageText:null, width:null, maxHeight:null, align:'center', text:'', fontSize:null, bold:false, italic:false, legacy:null };
   return Object.fromEntries(Object.entries(defaults).map(([key, value]) => [key, { default:value, rendered: ['src','alt'].includes(key), parseHTML: element => key === 'src' || key === 'alt' ? element.getAttribute(key) || '' : value }]));
  },
  parseHTML() { return [{tag:'img[src]', getAttrs:element => localImage(element.getAttribute('src')) ? null : false}]; },
@@ -232,7 +232,11 @@ export default function RichTextEditor({ blocks, onChange, onChooseImage, label=
      <label>图片对齐<select value={image.align || 'center'} disabled={disabled} onChange={event => updateImage({align:event.target.value})}><option value="left">左对齐</option><option value="center">居中</option><option value="right">右对齐</option></select></label>
      <label>图注<input value={image.caption || ''} maxLength={1000} disabled={disabled} onChange={event => updateImage({caption:event.target.value})}/></label>
     </div>
-    <details><summary>图片描述与图内文字</summary><label>图片描述<input value={image.alt || ''} maxLength={400} disabled={disabled} onChange={event => updateImage({alt:event.target.value})}/></label><label>图内文字<textarea rows={3} value={image.imageText || ''} maxLength={100000} disabled={disabled} onChange={event => updateImage({imageText:event.target.value})}/></label></details>
+    <details><summary>照片署名、图片描述与图内文字</summary>
+     <label>照片署名（图片左下角）<input value={image.photoCredit || ''} maxLength={100} disabled={disabled} onChange={event => updateImage({photoCredit:event.target.value})}/></label>
+     <label>图片描述<input value={image.alt || ''} maxLength={400} disabled={disabled} onChange={event => updateImage({alt:event.target.value})}/></label>
+     <label>图内文字<textarea rows={3} value={image.imageText || ''} maxLength={100000} disabled={disabled} onChange={event => updateImage({imageText:event.target.value})}/></label>
+    </details>
    </div>}
   </div>
   {pasteNotice && <div className="rich-paste-note" role="status">{pasteNotice}<button type="button" onClick={() => setPasteNotice('')}>知道了</button></div>}

@@ -102,7 +102,7 @@ function textBlock(node, quoted) {
  delete block.href;
  delete block.runs;
  // These fields cannot migrate from an image into a text paragraph.
- for (const key of ['src', 'alt', 'caption', 'imageText', 'width', 'maxHeight']) delete block[key];
+ for (const key of ['src', 'alt', 'caption', 'photoCredit', 'imageText', 'width', 'maxHeight']) delete block[key];
  const runs = segments.map(segment => ({
   text: segment.text,
   ...(segment.bold !== style.bold ? { bold: segment.bold } : {}),

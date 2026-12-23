@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {articles,readRoute} from '../src/articles.js';
+import {articles,articlesInOrder,readRoute} from '../src/articles.js';
 import {contacts} from '../src/contacts.js';
 import { PDFDocument, PDFName } from 'pdf-lib';
 import { inflateSync } from 'node:zlib';
@@ -122,6 +122,15 @@ test('collection deep links resolve and malformed paths do not',async()=>{
  assert.equal(readRoute('#/festivals/unknown'),'/');
 });
 
+test('Cannes cards and next-story links follow the same oldest-first order', async () => {
+ const {collectionForRoute}=await import('../src/collections.js');
+ const ids=collectionForRoute('/festivals/cannes').articleIds;
+ const stories=articlesInOrder(ids);
+ assert.deepEqual(stories.map(a=>a.id),ids);
+ const dates=stories.map(a=>a.publishedAt).filter(Boolean);
+ assert.deepEqual(stories.slice(0,dates.length).map(a=>a.publishedAt),dates.sort());
+});
+
 test('archive festival marks have matching artwork and can be saved in the studio', async () => {
  const { festivals } = await import('../src/collections.js');
  const expectedMarks = new Map([
@@ -194,6 +203,15 @@ test('title and image styling rejects unsafe, nonnumeric and out-of-range settin
  assert.doesNotThrow(()=>validateContent(documentWith({articles:[{...article,number:'PB-CANNES-006'}]})));
  for(const invalid of [null,{...block,type:'image',src:'/assets/podcast-cover.png',alt:'',caption:'',width:0},{...block,type:'image',src:'/assets/podcast-cover.png',alt:'',caption:'',maxHeight:'600'}]) {
   assert.throws(()=>validateContent(documentWith({articles:[{...article,blocks:[invalid]}]})),error=>error.status===400);
+ }
+});
+
+test('photo credits are optional plain text on image blocks only', () => {
+ const image={...block,type:'image',src:'/uploads/photo.jpg',alt:'现场',caption:'映后交流',photoCredit:'照片 © 作者 8'};
+ const check=value=>validateContent(documentWith({articles:[{...article,blocks:[value]}]}));
+ assert.doesNotThrow(()=>check(image));
+ for (const invalid of [{...image,photoCredit:{}},{...image,photoCredit:'字'.repeat(101)},{...block,photoCredit:'署名'}]) {
+  assert.throws(()=>check(invalid),error=>error.status===400);
  }
 });
 

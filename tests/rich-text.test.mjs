@@ -67,14 +67,16 @@ test('the actual Tiptap schema preserves existing blocks and inline formats afte
   const document=schema.nodeFromJSON(blocksToDocument(formatted));
   document.check();
   assert.deepEqual(documentToBlocks(document.toJSON()),formatted);
-  const image={...paragraph,type:'image',src:'/uploads/image.png',alt:'',caption:'',width:40,maxHeight:240};
+  const image={...paragraph,type:'image',src:'/uploads/image.png',alt:'',caption:'',photoCredit:'照片 © 作者 8',width:40,maxHeight:240};
   const imageDoc=blocksToDocument([image]);
+  imageDoc.content[0].attrs.photoCredit='';
   imageDoc.content[0].attrs.width=null;
   imageDoc.content[0].attrs.maxHeight=null;
   const cleared=documentToBlocks(schema.nodeFromJSON(imageDoc).toJSON())[0];
   assert.equal(cleared.width,undefined);
   assert.equal(cleared.maxHeight,null);
   assert.equal(cleared.src,image.src);
+  assert.equal(cleared.photoCredit,'');
  }finally{await rm(temporary,{recursive:true,force:true});}
 });
 

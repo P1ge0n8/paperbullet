@@ -1,6 +1,6 @@
 import { FestivalMark } from './FestivalMark';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from '@phosphor-icons/react';
-import { articles } from './articles';
+import { articlesInOrder } from './articles';
 import { contentAsset } from './ContentBlocks';
 import coverPreviews from './content/cover-previews.json';
 import { columns, columnTopics, festivals, sectionArticles } from './collections';
@@ -60,8 +60,7 @@ export function SectionList({section, index, number, navigate}) {
 }
 function ArticleList({ids,base,navigate}) {
  const { t }=useI18n();
- const requested=new Set(ids);
- const items=articles.filter(article=>requested.has(article.id));
+ const items=articlesInOrder(ids);
  return <>
   <div className="directory-bar article-list-bar"><h2>{t('allArticles')}</h2><span className="micro">{t('articleCount',{count:items.length})}</span></div>
   {items.length?<ReadingCards items={items} base={base} navigate={navigate}/>:<div className="stay-tuned">{t('emptyList')}</div>}

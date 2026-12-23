@@ -16,6 +16,15 @@ function relativeBox(element, origin) {
   bottom: bottom-origin.top, width, height };
 }
 
+// Capture the on-photo byline before the image row is cleared from the SVG.
+function photoCredit(image, origin) {
+ const label = image.parentElement.querySelector('.reading-image__credit');
+ if (!label) return null;
+ const { left, top, height } = relativeBox(label, origin);
+ const { color, fontWeight, fontSize, fontFamily, letterSpacing } = getComputedStyle(label);
+ return { text: label.textContent, x: left, y: top + height / 2, color, letterSpacing, font: [fontWeight, fontSize, fontFamily].join(' ') };
+}
+
 async function snapshotWorkspace(workspace, exportLabel, signal) {
  const width = Math.ceil(workspace.getBoundingClientRect().width);
  const host = document.createElement('div');
@@ -58,7 +67,7 @@ async function snapshotWorkspace(workspace, exportLabel, signal) {
    const box = relativeBox(image, origin);
    const { objectFit, objectPosition } = getComputedStyle(image);
    const crop = photoCrop(image.naturalWidth, image.naturalHeight, box.width, box.height, objectFit, objectPosition);
-   return { image, box, crop, logo: image.matches('.projection-index__brand img') };
+   return { image, box, crop, credit: photoCredit(image, origin), logo: image.matches('.projection-index__brand img') };
   });
   // Reserve the measured space, but never send the photographs through an
   // SVG data URL. This also keeps the zoom buttons out of the printed sheet.
@@ -150,6 +159,20 @@ async function renderStrip(snapshot, top, height, scale) {
    }
    ctx.drawImage(photo.image, ...photo.crop, ...placement);
    if (photo.logo) ctx.restore();
+   if (photo.credit) {
+    const { text, x, y, color, font, letterSpacing } = photo.credit;
+    ctx.save();
+    ctx.setTransform(scale, 0, 0, scale, 0, -offset);
+    ctx.font = font;
+    ctx.letterSpacing = letterSpacing;
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = color;
+    ctx.shadowColor = 'rgba(0,0,0,.65)';
+    ctx.shadowBlur = 2 * scale;
+    ctx.shadowOffsetY = scale;
+    ctx.fillText(text, x, y);
+    ctx.restore();
+   }
   }
   const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.96));
   if (!blob) throw new Error('Unable to render page image');

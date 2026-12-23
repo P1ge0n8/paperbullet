@@ -866,6 +866,272 @@
       "prefaceOffset": 0
     },
     {
+      "id": "cannes-2026-day2",
+      "number": "PB-CANNES-002",
+      "title": "戛纳专栏｜酷儿开性果",
+      "subtitle": "DAY 2｜《蝴蝶果酱》《奈义日记》与《瘴气营地的青春性事与死亡》",
+      "author": "8",
+      "category": "戛纳专栏",
+      "collection": "festivals/cannes",
+      "status": "published",
+      "publishedAt": "2026-05-13",
+      "cover": "/uploads/cannes-2026-day2.png",
+      "coverStyle": {
+        "width": 100,
+        "maxHeight": 838
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "听闻有华语媒体抱怨，今年蓝、黄级别的媒体证在订票上相比往年显得格外困难，许多热门场次都没能第一时间抢到，只能等待放映临前的惊喜掉宝。今年的订票机制进行了更新，从开票时间的变换，票池数量的调整到放票时间的限制。面向媒体票池，二轮放票的时机基本上被随机安排到了放映前两天到开场前一小时前后，以外的时间似乎很难再有惊喜。幸运的，我今年的订票体验仍然丝滑，结合往年的小经验，看片计划里的影片皆全数拿下，顺手还帮同行影友订下不少。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "影节伊始，观影的状态仍算在线，从开幕到主竞赛放映的首日，一下就遁入了陀螺旋转的忙碌日程，略短的转场时间一时间有些吃不消。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "正式放映的第一天，排了导演双周的开幕片《蝴蝶果酱》，这是导演康捷米尔·巴拉戈夫第三次入围戛纳电影节，前作《高个儿》（2019）和《狭隘》（2017）都入选了当年戛纳电影节官方的「一种关注」单元。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false,
+          "runs": [
+            {
+              "text": "正式放映的第一天，排了导演双周的开幕片《蝴蝶果酱》，这是导演"
+            },
+            {
+              "text": "康捷米尔·巴拉戈夫",
+              "bold": true
+            },
+            {
+              "text": "第三次入围戛纳电影节，前作《高个儿》（2019）和《狭隘》（2017）都入选了当年戛纳电影节官方的「一种关注」单元。"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "text": "",
+          "fontSize": 18,
+          "bold": false,
+          "italic": false,
+          "align": "center",
+          "alt": "两个人在餐馆里靠在一起，张开双臂。",
+          "caption": "《蝴蝶果酱》｜剧照",
+          "src": "/uploads/cannes-2026-day2-butterfly-jam-1.webp",
+          "fullWidth": true,
+          "crop": {
+            "aspectRatio": 2.39,
+            "positionY": 10
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "影片最先显露出来的，其实是一种空间与身份的错位。由于无法在家乡完成拍摄，巴拉戈夫将故事安置在美国新泽西的纽瓦克，镜头对准生活于此的一支切尔克斯社群。巴里·基奥恩饰演的 Azik 是一名厨师，与姐姐共同经营餐馆，也会制作一种承载族群记忆的传统馅饼；他的儿子则在学校里接受摔跤训练，并与同班的一位黑人女孩开始产生朦胧的情感牵连。这里原本埋着足够复杂的线索：流散社群在美国城市空间中的落脚，父权位置的失重，青春期身体训练与欲望启蒙之间的牵扯，以及一个看上去尚未真正成熟的男人如何被提前推入父亲的位置。但影片给人的第一个阻力，也恰恰来自这组父子关系在银幕上的不稳定。Azik 被设定为一位拥有 16 岁儿子的父亲，可两位演员站在一起时，年龄感上的差距始终难以令人信服，这种错位原本可以成为影片理解男性困境的入口，却最终只是停留在一种挥之不去的出戏感里。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "《蝴蝶果酱》看起来像是一部原本需要更长篇幅来展开的作品。纽瓦克作为被转置后的叙事空间，本可以让故土、迁徙、身份误置与家庭责任之间发生更尖锐的摩擦，但成片中，这一空间更多只是被压低成背景。人物的来处、处境与行动动机都被处理得过于模糊，许多关键情绪刚刚出现，便被下一场戏轻轻带过。它们不像是有意识的留白，更像是叙事尚未充分展开后留下的空缺。巴拉戈夫显然关心脆弱的男性气质，也关心父子之间难以言明的继承、抵抗与误解，只是这些命题并没有真正从人物的日常关系里生长出来，而是太早以概念的方式抵达了观众面前。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "也因此，影片越往后越显得力不从心。关于男子气概焦虑的电影已经并不罕见，真正困难的地方不在于再次指出男性也会脆弱，而在于让这种脆弱重新变得具体、陌生，并且不可被轻易归类。巴拉戈夫在这里显然没有找到足够有新意的切入方式，于是只能不断依靠物件与动作，把人物之间尚未真正建立起来的边界重新具象化。鸟、棉花糖、蝴蝶果酱、摔跤，这些意象都带着明确的阐释方向，却很少真正改变人物之间的关系。它们像被提前标注好的提示牌，使观众在感受到之前，就已经知道自己应当如何理解。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "image",
+          "text": "",
+          "fontSize": 18,
+          "bold": false,
+          "italic": false,
+          "align": "center",
+          "alt": "暖色灯光照亮门帘内的两个人和一只鹈鹕。",
+          "caption": "《蝴蝶果酱》｜剧照",
+          "src": "/uploads/cannes-2026-day2-butterfly-jam-2.webp",
+          "fullWidth": true,
+          "crop": {
+            "aspectRatio": 2.39,
+            "positionY": 72
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "最终，那颗始终没能蘸上蝴蝶果酱的棉花糖，几乎成了影片自身最准确的注脚：甜味、创伤、亲密与失落都被悬置在那里，却始终没有完成一次真正的抵达。影片散入纽瓦克城市天际线的远景时，留下的不是复杂的余韵，而是一种被符号层层包裹后，仍然无法真正落到人物身上的空泛。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "image",
+          "text": "",
+          "fontSize": 18,
+          "bold": false,
+          "italic": false,
+          "align": "center",
+          "alt": "片尾字幕前，三位嘉宾坐在台上交谈。",
+          "caption": "《蝴蝶果酱》｜导演双周映后交流",
+          "photoCredit": "PHOTO © 8",
+          "src": "/uploads/cannes-2026-day2-butterfly-jam-qa.jpg",
+          "fullWidth": true,
+          "crop": {
+            "aspectRatio": 2.39,
+            "positionY": 56
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "当日下午，来看本届第一场主竞赛《奈义日记》，因为官方的排片，这一场只能排下首映场。手持媒体证的今年，分配到的票不再是三楼balcon的山顶位置看卢米埃尔厅的大电视，而是划到二楼的侧方位置，不够完美但离银幕又近了一步。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "image",
+          "text": "",
+          "fontSize": 18,
+          "bold": false,
+          "italic": false,
+          "align": "center",
+          "alt": "牛舍的逆光里，一个人低头站在手推车旁。",
+          "caption": "《奈义日记》｜剧照",
+          "src": "/uploads/cannes-2026-day2-nagi-diary-1.webp",
+          "fullWidth": true,
+          "crop": {
+            "aspectRatio": 2.39,
+            "positionY": 85
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "本片则是完全不同的观看经验。影片从一次短暂的到访开始：失落的雕塑家寄子（松隆子 饰）独自在自然丰饶的奈义继续创作生活，活跃于东京与台湾之间的建筑师友梨（石桥静河 饰）请假数日来到这里，为这位既是朋友、也是前夫姐姐的女性担任雕塑模特。寄子的青梅竹马、早年丧妻的好浩（松山研一 饰），他的儿子春树及其挚友圭太，也在这个看似平静的小镇日常里逐渐被牵连进来。所有相遇都很轻，却又像山风一样改变着空气的流向，那些各自回避的过去、没有说出口的情感与对未来的迟疑，也在漫长的对话、凝视和触碰中缓慢浮现。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "散场后听同行媒体朋友 Bob Chow 聊起这部片，他的解释也给了我一个重新回看的角度。按他的说法，《奈义日记》的厚重并不是以宏大叙事的方式被压到观众面前，而是藏在一种轻盈的在地实践之中。影片开篇那些头盔、校服、飞机形状的风向标，以及反复出现的自卫队演习的噪音，似乎将“消失的男性”这一战后母题重新放回 1930、40 年代的防空视觉文化中；而友梨作为在东京与台湾之间工作的建筑师，又让日本旧帝国位置、台湾当代自由主义语境和亚洲内部的后殖民关系发生了一次反向折叠。东京、高雄与冈山的奈义，不再只是地理意义上的三个地点，而是经由艺术、身体和人与人之间的牵连，被重新组织成一个可以彼此凝视、抚摸和确认的中间地带。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "image",
+          "text": "",
+          "fontSize": 18,
+          "bold": false,
+          "italic": false,
+          "align": "center",
+          "alt": "寄子扶着雕塑的头部，友梨在她身后注视着。",
+          "caption": "《奈义日记》｜剧照",
+          "src": "/uploads/cannes-2026-day2-nagi-diary-2.webp",
+          "fullWidth": true,
+          "crop": {
+            "aspectRatio": 2.39,
+            "positionY": 52
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Bob提到的另一点也很有意思：影片并不把“地方”处理成一种可以被乡愁消费的纯净乡土，而是试图用跨国性与在地性的结合，抵消乡土叙事中容易滑向民族论的部分。无论是稚嫩的男同告白，还是历经风尘的女性之间若有似无的情感流动，甚至片中那场俄罗斯艺术家的表演，都不是为了把人物重新归入西方/东方、中心/边缘这一类坐标，而是在这些坐标之外寻找一种以社群为核心的临时状态。小孔暗箱作为电影的原型，被并置到自然干燥的木雕和身体塑形之中，也让“观看”不再只是观看，而更接近一次重新建立关系的实践。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "由于中间留空时间极短，影片一结束就冲出厅外。本想往靠近的一边过德彪西厅，结果工作人员分流阻拦，没让左边部份的人过去。我只能和朋友快步从电影市场里边走负一层穿过电影宫上来，相当于跑了个半圈。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "好在这场是「一种关注」的开幕式，有充足的开场缓冲时间。开幕片是美国导演简·申布伦的新作《瘴气营地的青春性事与死亡》。在前作《荧幕在发光》收获优异成绩后得到了更大的投资，然而成片却和预期存在落差。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "image",
+          "text": "",
+          "fontSize": 18,
+          "bold": false,
+          "italic": false,
+          "align": "center",
+          "alt": "德彪西厅内，主创站在紫色的「一种关注」开幕银幕下。",
+          "caption": "《瘴气营地的青春性事与死亡》｜「一种关注」开幕现场",
+          "photoCredit": "PHOTO © 8",
+          "src": "/uploads/cannes-2026-day2-camp-miasma-opening.jpg",
+          "fullWidth": true,
+          "crop": {
+            "aspectRatio": 2.39,
+            "positionY": 24
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "影片是关于一个虚构的、曾经流行的恐怖电影系列正逐渐失去观众。在多年的草率续集和日渐式微的粉丝基础上，Camp Miasma 杀人狂系列被一位充满热情的年轻酷儿导演接管，以重振这部作品。但当她拜访原电影的女主角——一位如今隐居且充满神秘色彩的女演员时，两位女性陷入了一个充满欲望、恐惧和狂乱的血腥世界。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "image",
+          "text": "",
+          "fontSize": 18,
+          "bold": false,
+          "italic": false,
+          "align": "center",
+          "alt": "橙红灯光中，戴眼镜的女子和她身后的金发女子。",
+          "caption": "《瘴气营地的青春性事与死亡》｜剧照",
+          "src": "/uploads/cannes-2026-day2-camp-miasma-1.webp",
+          "fullWidth": true,
+          "crop": {
+            "aspectRatio": 2.39,
+            "positionY": 16
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "这是一个无限下沉嵌套的身份自证狂欢，申布伦在一场B级档案的重访中将本我的癖好暴露无遗，对欲望、恋物等元素用直接与覆写的形式试图将这类概念类型再一次燃尽。但可惜的是影片高开低走，想像力的缺乏难以掩盖。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        }
+      ],
+      "translations": {},
+      "prefaceOffset": 0
+    },
+    {
       "subtitle": "",
       "author": "",
       "category": "商业合作",
@@ -162608,6 +162874,318 @@
         }
       ],
       "prefaceOffset": 2
+    },
+    {
+      "id": "cannes-2026-day1",
+      "number": "PB-CANNES-001",
+      "title": "戛纳专栏｜华影未映，但闻华语",
+      "subtitle": "DAY 1｜《潘神的迷宫》与《电动维纳斯》",
+      "author": "8",
+      "category": "戛纳专栏",
+      "collection": "festivals/cannes",
+      "status": "published",
+      "publishedAt": "2026-05-12",
+      "cover": "/uploads/cannes-2026-day1.png",
+      "coverStyle": {
+        "width": 100,
+        "maxHeight": 838
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "作为每年夏初的压轴，南法的戛纳电影节如约而至。连续五年光顾欧洲各大影展，似乎已无法容忍自己哪一次缺席。每次到场，恨不得将所有电影收入囊中，只可惜，总得做些取舍，压一压过于旺盛的好奇心与无尽蔓延的「贪」。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "相比往年，今年的戛纳格外凉，海风吹得人直打哆嗦。太阳再怎么直晒，也不如一件卫衣上身来得心安。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "影展的一切看似都在有条不紊地运作着，今年却从一开始就有些不太丝滑。到戛纳的当天早上，将行李安置在预订的民宿后，我便前往证件中心领取媒体证。同行的几位媒体朋友还未到，为了省得他们多跑一趟，我打算把他们的证件一并领了。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "戛纳官方特地在 Instagram 上发了条动态，强调可以代领证件，只需出示相关身份证件和领取邮件即可。结果到了柜台，又被要求出示每个人的代领委托书。我把那条动态翻出来给工作人员看，对方竟当场否认了这个说法。交涉了一阵子，最终还是让我代领了。想想往年的某些遭遇，也是不由得苦笑。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "近几年，戛纳电影节都会在开幕式前的那个下午，从「戛纳经典」单元里挑一部修复片打头阵。往年选过雅克·里维特《疯狂的爱情》的 4K 修复版、阿贝尔·冈斯的《拿破仑（第一部分）》和卓别林的《淘金记》等。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "image",
+          "text": "",
+          "fontSize": 18,
+          "bold": false,
+          "italic": false,
+          "align": "center",
+          "alt": "《潘神的迷宫》二十周年海报，女孩向精灵伸出手，潘神从枝蔓间俯身望向她。",
+          "caption": "《潘神的迷宫》20 周年 4K 修复版海报",
+          "src": "/uploads/cannes-2026-day1-pans-labyrinth-poster.webp"
+        },
+        {
+          "type": "paragraph",
+          "text": "今年轮到了全新 4K 修复版的《潘神的迷宫》。这场放映，身边几位朋友又遇上了件荒唐事。官方排片手册上印着的开场时间是 14:30，离开场还有一刻钟左右，他们就被拦在了场外。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "这类放映开始前，通常会请导演本人、导演的子女或是参与修复的团队上台，和福茂聊上一会儿。今年吉尔莫·德尔·托罗本人到了场，照例得多预留个十来分钟。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false,
+          "runs": [
+            {
+              "text": "这类放映开始前，通常会请导演本人、导演的子女或是参与修复的团队上台，和福茂聊上一会儿。今年"
+            },
+            {
+              "text": "吉尔莫·德尔·托罗",
+              "bold": true
+            },
+            {
+              "text": "本人到了场，照例得多预留个十来分钟。"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "text": "",
+          "fontSize": 18,
+          "bold": false,
+          "italic": false,
+          "align": "center",
+          "alt": "《潘神的迷宫》修复版映前，蒂埃里·福茂转身望向正在鼓掌的吉尔莫·德尔·托罗。",
+          "caption": "《潘神的迷宫》映前，福茂邀请德尔·托罗上台",
+          "src": "/uploads/cannes-2026-day1-pans-labyrinth-introduction.jpg",
+          "photoCredit": "PHOTO © 8",
+          "fullWidth": true,
+          "crop": {
+            "aspectRatio": 2.39,
+            "positionY": 21
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "过了一阵子，安保又开始放人了。几位观众的票扫过一遍，人却被拦了下来。等工作人员拿过票再扫一回，得，这下有了不让进的理由。票已使用。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "如今听到这种事，也只能苦笑。前两年自己没少碰上。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "本届戛纳电影节的开幕片是《电动维纳斯》。二十世纪初的巴黎，当红画家安托万·巴莱斯特罗认定是自己害死了妻子伊雷娜，自此再也拿不起画笔，急坏了画廊老板阿曼德。一天晚上，喝得醉醺醺的安托万想借灵媒向亡妻讨个原谅。偏巧这会儿，街头卖艺的苏珊娜饿着肚子，溜进算命人的马车里找吃的。安托万以为自己终于听到了伊雷娜的回音，搭腔的却是苏珊娜。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "image",
+          "text": "",
+          "fontSize": 18,
+          "bold": false,
+          "italic": false,
+          "align": "center",
+          "alt": "《电动维纳斯》中，一名穿深色西装的男子从街上的汽车之间迎面走来。",
+          "caption": "《电动维纳斯》｜剧照",
+          "src": "/uploads/cannes-2026-day1-electric-venus.webp",
+          "fullWidth": true,
+          "crop": {
+            "aspectRatio": 2.39,
+            "positionY": 23
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "这个开场我倒是蛮喜欢的。一个急着通灵，一个急着填饱肚子，两桩风马牛不相及的事，竟在一辆马车里碰上了。更妙的是，银幕上我们看着苏珊娜，安托万却在听伊雷娜。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "倘若苏珊娜随口胡诌了句话，恰巧把安托万逗乐了，这一笑该算在谁的账上？苏珊娜越是讨他喜欢，安托万怕是越要感叹，果然还是伊雷娜懂我。可从哪一刻起，他盼着听的，已经是苏珊娜的下一句胡诌了呢？",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "有时候，从好笑到动情，也就差了那么半拍。譬如一句假话说完，笑声过去了，镜头倘若还在苏珊娜脸上多赖一会儿，兴许就能看出，这话里有几分是她自己想说的。可惜影片在这些地方总急着往下赶，轮到拆穿谎话，反倒有了大把的耐心。抖落一桩，停下来交代一番各人的苦衷，彼此谅解了，再接着抖落下一桩。拍一出神经喜剧，办起事来竟也如此有条不紊。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "等到画廊老板阿曼德终于开口坦白，他能做的也只剩下替编剧善后了。末了还要劳动一场「奇迹」，把两男两女安顿得妥妥帖帖，生怕散场时有谁落了单。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "片中有一处揶揄，我很受用。那位衣冠楚楚出入画廊的先生，凑到「电动维纳斯」跟前，看起通了电的美人来，也一样挪不动脚。如此一来，倒让人好奇起这位先生平日里在画廊究竟欣赏些什么了。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "看画的人既然这么有意思，画画的人呢？",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "论起让一个不在场的人重新现身，灵媒、画家和放电影的，多少算得上是同行。苏珊娜凭着一张嘴，就能让安托万死去的妻子还魂。换作安托万，给他一支画笔，哪怕面前坐着的是活生生的苏珊娜，落到画布上的，会不会依旧是伊雷娜？我很想跟着他的目光，在模特和画布之间多看上几个来回。偏偏在画画这件事上，影片和那位等着卖画的画廊老板意见出奇地一致。只要安托万肯重新动笔，画的究竟是谁，也就无关紧要了。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "连着两年，戛纳都挑了本土喜剧来开幕。想想倒也不难理解。几张熟面孔走过红毯，宾主落座，轻轻松松地笑上几回，尽兴而归。单就操办一场开幕晚会而言，法国人实在是很懂得待客的。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "只是论起神经喜剧的节奏，我倒觉得，下午《潘神的迷宫》场外那几位安保拿捏得更好些。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "人还在门外，票已经进去看电影了。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "不过，回想起当晚的开幕式，最想记下来的，倒是年年都得说一遍的那句套话。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "在戛纳听到中文，实在算不上稀奇。影厅门口，前前后后总有人问上一句「开场了没？」",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "image",
+          "text": "",
+          "fontSize": 18,
+          "bold": false,
+          "italic": false,
+          "align": "center",
+          "alt": "开幕式舞台上，巩俐在左侧举起话筒，简·方达在右侧举起手臂。",
+          "caption": "巩俐与简·方达同台｜澎湃新闻开幕式视频封面",
+          "src": "/uploads/cannes-2026-day1-opening-thepaper.jpg",
+          "fullWidth": true,
+          "crop": {
+            "aspectRatio": 2.39,
+            "positionY": 10
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "5 月 12 日晚，巩俐和简·方达一同走上卢米埃尔大厅的舞台。巩俐先用法语道了声晚上好，又用英语致辞。等简·方达讲完，巩俐换回了中文。",
+          "fontSize": 18,
+          "align": "left",
+          "bold": false,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "「现在我宣布，第79届戛纳电影节开幕。」",
+          "fontSize": 18,
+          "align": "left",
+          "bold": true,
+          "italic": false
+        },
+        {
+          "type": "paragraph",
+          "text": "戛纳官网 · 澎湃新闻 · 开幕式视频",
+          "fontSize": 14,
+          "align": "center",
+          "bold": false,
+          "italic": false,
+          "runs": [
+            {
+              "text": "戛纳官网",
+              "href": "https://www.festival-cannes.com/en/2026/the-79th-festival-de-cannes-is-open/"
+            },
+            {
+              "text": " · "
+            },
+            {
+              "text": "澎湃新闻",
+              "href": "https://www.thepaper.cn/newsDetail_forward_33170164"
+            },
+            {
+              "text": " · "
+            },
+            {
+              "text": "开幕式视频",
+              "href": "https://www.thepaper.cn/newsDetail_forward_33170158"
+            }
+          ]
+        }
+      ],
+      "translations": {},
+      "prefaceOffset": 0
     }
   ],
   "episodes": [

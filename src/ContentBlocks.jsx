@@ -34,7 +34,7 @@ export function ReaderImage({src, alt='', format={}, locale='zh-CN', cover=false
  const label=imageLinkLabels[locale] || imageLinkLabels['zh-CN'];
  const fullWidth = format.fullWidth === true;
  const {aspectRatio, positionX, positionY} = format.crop || {};
- const photos = [{src, alt, positionX, positionY}, ...(format.additionalImages || [])];
+ const photos = [{src, alt, positionX, positionY, photoCredit:format.photoCredit}, ...(format.additionalImages || [])];
  const cropped = Number.isFinite(aspectRatio) && aspectRatio > 0;
  const dimensions={
   // Existing inline percentages refer to the compact media column.
@@ -53,8 +53,9 @@ export function ReaderImage({src, alt='', format={}, locale='zh-CN', cover=false
     objectPosition: `${photo.positionX ?? 50}% ${photo.positionY ?? 50}%`,
    } : undefined;
    return <a key={url} className="reading-image__link" href={url} target="_blank" rel="noopener noreferrer"
-      title={label} aria-label={photo.alt ? `${label} · ${photo.alt}` : label}>
+      title={label} aria-label={[label,photo.alt,photo.photoCredit].filter(Boolean).join(' · ')}>
     <img className="reading-image__photo" style={cropStyle} src={url} alt={photo.alt} loading={cover?'eager':'lazy'} decoding="async"/>
+    {photo.photoCredit && <span className="reading-image__credit">{photo.photoCredit}</span>}
     <ArrowsOutSimple className="reading-image__zoom" size={15} aria-hidden="true"/>
    </a>;
   })}

@@ -35,6 +35,17 @@
   object-fit: contain;
   margin: 0;
 }
+.reading-image__credit {
+  position: absolute;
+  left: clamp(10px, 2.1%, 16px);
+  bottom: clamp(8px, 5.5%, 17px);
+  color: rgb(255 255 255 / 85%);
+  font: 400 clamp(9px, 1.4vw, 10px)/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: .13em;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 65%);
+  white-space: nowrap;
+  pointer-events: none;
+}
 .reading-image__zoom {
   position: absolute;
   right: 5px;
@@ -81,5 +92,11 @@
   .reading-image { width: 92%; --preview-height: min(31svh, 225px); }
   .reading-image--cover { --preview-height: min(28svh, 200px); }
   .workspace .reader-page .article-heading h1 { font-size: clamp(26px, 7cqi, 32px); }
+  .reader-page[data-collection="festivals/cannes"] .reader-topline { flex-wrap: wrap; gap: 10px; }
+  .reader-page[data-collection="festivals/cannes"] :is(.article-heading h1, .article-heading > p, figcaption, .next-story h2) {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
   .reader-page .article-body figure { margin: 15px 0; }
 }

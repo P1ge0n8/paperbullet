@@ -110,6 +110,7 @@ export function validateContent(value) {
    if(!object(b)||!['paragraph','h2','h3','quote','image','link'].includes(b.type)||!text(b.text)||!Number.isInteger(b.fontSize)||b.fontSize<14||b.fontSize>48||!alignment(b.align)||typeof b.bold!=='boolean'||typeof b.italic!=='boolean')fail('正文格式不正确。');
    if(!validRuns(b))fail('选中文字的格式不正确，请检查文字、字号与链接。');
    if(b.type==='image'&&(!safeImage(b.src)||!text(b.alt,400)||!text(b.caption,1000)))fail('请选择正文图片并检查说明。');
+   if(b.photoCredit!==undefined&&(b.type!=='image'||!text(b.photoCredit,100)))fail('照片署名应为不超过 100 字的文字。');
    if(b.imageText!==undefined&&(b.type!=='image'||!text(b.imageText,100000)))fail('图内文字格式不正确或长度超过 10 万字。');
    if(b.type==='image'&&!validImageSize(b))fail('正文图片宽度应为 20–100%，高度应为 120–1200px。');
    if(b.type==='image'&&!validImageLayout(b))fail('请检查图片的裁切比例、取景位置和拼图素材。');

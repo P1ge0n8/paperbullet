@@ -50,14 +50,23 @@ function festivalFor(article) {
  const mark = festivalLogoOptions.find(item => item.name === label);
  return { kind: 'festivals', id: festivalTopicId(label), name: label, ...mark };
 }
-const byFestival = new Map(registeredFestivals.map(item => [item.id, { ...item, articleIds: [] }]));
+const byFestival = new Map(registeredFestivals.map(item => [item.id, { ...item, stories: [] }]));
 for (const article of publishedArticles) {
  const item = festivalFor(article);
  if (!item) continue;
- if (!byFestival.has(item.id)) byFestival.set(item.id, { ...item, articleIds: [] });
- byFestival.get(item.id).articleIds.push(article.id);
+ if (!byFestival.has(item.id)) byFestival.set(item.id, { ...item, stories: [] });
+ byFestival.get(item.id).stories.push(article);
 }
-export const festivals = [...byFestival.values()];
+export const festivals = [...byFestival.values()].map(({ stories, ...item }) => {
+ if (item.id === 'cannes') {
+  // ISO dates sort chronologically. Keep undated archive entries at the end.
+  stories.sort((a, b) => {
+   if (!a.publishedAt || !b.publishedAt) return Number(!a.publishedAt) - Number(!b.publishedAt);
+   return a.publishedAt.localeCompare(b.publishedAt);
+  });
+ }
+ return { ...item, articleIds: stories.map(article => article.id) };
+});
 
 export const sectionArticles = {
  interviews: articleIds(article => article.archiveCategory === 'interview'),

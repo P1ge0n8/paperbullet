@@ -39,6 +39,10 @@ export const articles = [
  }),
  ...sampleArticles.map(article => ({ ...article, sample: true })),
 ];
+const publishedById = new Map(articles.filter(article => !article.sample).map(article => [article.id, article]));
+export function articlesInOrder(ids) {
+ return ids.map(id => publishedById.get(id)).filter(Boolean);
+}
 export function readRoute(hash) {
  const value = hash.replace(/^#/, '') || '/';
  if (['/', '/screen', '/columns', '/about', '/festivals', '/podcast', '/interviews', '/partnerships'].includes(value)) return value;

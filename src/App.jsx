@@ -7,7 +7,7 @@ import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(useGSAP, ScrollTrigger);
-import { articles, readRoute } from './articles';
+import { articles, articlesInOrder, readRoute } from './articles';
 import { IndexBrand, StudioLanding } from './ProjectionHome';
 import { BounceSidebar } from './BounceSidebar';
 import { contacts } from './contacts';
@@ -127,13 +127,13 @@ function Reader({ article:sourceArticle, route, navigate }) {
  useGSAP(()=>{gsap.fromTo('.reading-progress',{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:'.article-body',scroller:root.current.closest('.studio-landing__screen'),start:'top 35%',end:'bottom bottom',scrub:true}});},{scope:root});
  async function copy(){try{await navigator.clipboard.writeText(location.href);setCopied(true);clearTimeout(timer.current);timer.current=setTimeout(()=>setCopied(false),2200);}catch{setCopyError(true);}}
  const poolIds=collection?.articleIds || sectionIds;
- const readingPool=articles.filter(item=>poolIds&&!a.sample?poolIds.includes(item.id):item.sample===a.sample);
+ const readingPool=poolIds&&!a.sample?articlesInOrder(poolIds):articles.filter(item=>item.sample===a.sample);
  const headings = a.blocks ? articleHeadings(a, t('preface')) : a.sections.map((part,i)=>({title:part.title,anchor:'part-'+i}));
  const headingsAreNumbered = a.archiveCategory && headings.some(heading => /^\d{1,2}$/.test(heading.title.trim()));
  const isCover = block => block.type === 'image' && block.src === a.cover;
  const showCover = a.cover && !loading && !failed && !a.preface?.some(isCover) && (!a.archiveCategory || !a.blocks?.some(isCover));
  const next=readingPool.length>1?localizeRecord(readingPool[(readingPool.findIndex(item=>item.id===a.id)+1)%readingPool.length],locale):null;
- return <main ref={root} className={'reader-page'+(a.archiveCategory?' archive-reader':'')} id="content" tabIndex={-1}>
+ return <main ref={root} className={'reader-page'+(a.archiveCategory?' archive-reader':'')} data-collection={a.collection} id="content" tabIndex={-1}>
   <div className="reading-progress" aria-hidden="true"/>
   <div className="reader-topline"><a href={"#"+parentPath} onClick={e=>navigate(e,parentPath)}><ArrowLeft size={16}/> {collectionName?t('backArticleList',{name:collectionName}):t('backColumns')}</a><span className="micro"><span className="article-number">{a.number.startsWith('PB-') ? a.number : 'PB—'+a.number}</span> / {a.category}</span></div>
   <header className="article-heading">{collection&&a.sample&&<p className="reader-demo-note">{t('sampleNotice',{name:collectionName})}</p>}<div className="story-meta"><span>{a.category}</span>{a.sample&&<span>{t('sampleArticle')}</span>}</div><h1 style={textStyle(a.titleStyle)}>{a.title.split('\n').map((x,i)=><span key={i}>{x}</span>)}</h1>{a.subtitle&&<p style={textStyle(a.subtitleStyle)}>{a.subtitle}</p>}
