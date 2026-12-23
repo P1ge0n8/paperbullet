@@ -122,7 +122,7 @@
   "articles": [
     {
       "id": "cannes-2026-hope-other-side",
-      "number": "006",
+      "number": "PB-CANNES-006",
       "title": "戛纳专栏｜《希望》的另一面",
       "subtitle": "从《行走之人》的青春欲望、《穆兰》的历史困局，到《嘉朗斯》的模板与《希望》的类型实验。",
       "author": "8",
@@ -130,7 +130,11 @@
       "collection": "festivals/cannes",
       "status": "published",
       "publishedAt": "2026-05-17T23:08",
-      "cover": "/uploads/cannes-2026-cover.png",
+      "cover": "/uploads/cannes-2026-hope-other-side.png",
+      "coverStyle": {
+        "width": 100,
+        "maxHeight": 838
+      },
       "blocks": [
         {
           "type": "paragraph",
@@ -155,10 +159,10 @@
           "bold": false,
           "italic": false,
           "align": "center",
-          "alt": "《行走之人》｜海报",
-          "caption": "《行走之人》｜海报",
-          "src": "/uploads/cannes-2026-gradiva-poster.webp",
-          "width": 29
+          "alt": "《行人之人》官方剧照",
+          "caption": "《行人之人》官方剧照",
+          "src": "/uploads/cannes-2026-gradiva-official-still.webp",
+          "fullWidth": true
         },
         {
           "type": "paragraph",
@@ -191,9 +195,10 @@
           "bold": false,
           "italic": false,
           "align": "center",
-          "alt": "《行走之人》｜剧照",
-          "caption": "《行走之人》｜剧照",
-          "src": "/uploads/cannes-2026-gradiva-still.webp"
+          "alt": "《行走之人》官方剧照",
+          "caption": "《行走之人》官方剧照",
+          "src": "/uploads/cannes-2026-gradiva-official-still-2.webp",
+          "fullWidth": true
         },
         {
           "type": "paragraph",
@@ -234,9 +239,10 @@
           "bold": false,
           "italic": false,
           "align": "center",
-          "alt": "《穆兰》｜海报",
-          "caption": "《穆兰》｜海报",
-          "src": "/uploads/cannes-2026-moulin-poster.webp"
+          "alt": "《穆兰》｜剧照",
+          "caption": "《穆兰》｜剧照",
+          "src": "/uploads/cannes-2026-moulin-still-1.webp",
+          "fullWidth": true
         },
         {
           "type": "paragraph",
@@ -271,7 +277,8 @@
           "align": "center",
           "alt": "《穆兰》｜剧照",
           "caption": "《穆兰》｜剧照",
-          "src": "/uploads/cannes-2026-moulin-still.webp"
+          "src": "/uploads/cannes-2026-moulin-still.webp",
+          "fullWidth": true
         },
         {
           "type": "paragraph",
@@ -296,9 +303,14 @@
           "bold": false,
           "italic": false,
           "align": "center",
-          "alt": "《嘉朗斯》｜海报",
-          "caption": "《嘉朗斯》｜海报",
-          "src": "/uploads/cannes-2026-garance-poster.webp"
+          "alt": "《嘉朗斯》｜剧照",
+          "caption": "《嘉朗斯》｜剧照",
+          "src": "/uploads/cannes-2026-garance-still.webp",
+          "fullWidth": true,
+          "crop": {
+            "aspectRatio": 2.39,
+            "positionY": 20
+          }
         },
         {
           "type": "paragraph",
@@ -331,9 +343,13 @@
           "bold": false,
           "italic": false,
           "align": "center",
-          "alt": "《希望》｜海报",
-          "caption": "《希望》｜海报",
-          "src": "/uploads/cannes-2026-hope-poster.webp"
+          "alt": "《希望》｜林中骑马的男子",
+          "caption": "《希望》｜剧照",
+          "src": "/uploads/cannes-2026-hope-forest.webp",
+          "fullWidth": true,
+          "crop": {
+            "aspectRatio": 2.39
+          }
         },
         {
           "type": "paragraph",
@@ -358,9 +374,26 @@
           "bold": false,
           "italic": false,
           "align": "center",
-          "alt": "《希望》｜剧照",
+          "alt": "《希望》｜打电话的男子",
           "caption": "《希望》｜剧照",
-          "src": "/uploads/cannes-2026-hope-still.webp"
+          "src": "/uploads/cannes-2026-hope-phone.webp",
+          "fullWidth": true,
+          "crop": {
+            "aspectRatio": 2.39,
+            "positionX": 57
+          },
+          "additionalImages": [
+            {
+              "src": "/uploads/cannes-2026-hope-aim.webp",
+              "alt": "《希望》｜在车门后瞄准的女子",
+              "positionX": 51
+            },
+            {
+              "src": "/uploads/cannes-2026-hope-officer.webp",
+              "alt": "《希望》｜持枪的警察",
+              "positionX": 43
+            }
+          ]
         },
         {
           "type": "h2",
@@ -409,9 +442,10 @@
               "align": "center",
               "bold": false,
               "italic": false,
-              "src": "/uploads/cannes-2026-gradiva-poster.webp",
-              "alt": "La Gradiva | Poster",
-              "caption": "La Gradiva | Poster"
+              "src": "/uploads/cannes-2026-gradiva-official-still.webp",
+              "alt": "La Gradiva | Official film still",
+              "caption": "La Gradiva | Official film still",
+              "fullWidth": true
             },
             {
               "type": "paragraph",
@@ -444,9 +478,10 @@
               "align": "center",
               "bold": false,
               "italic": false,
-              "src": "/uploads/cannes-2026-gradiva-still.webp",
-              "alt": "La Gradiva | Film still",
-              "caption": "La Gradiva | Film still"
+              "src": "/uploads/cannes-2026-gradiva-official-still-2.webp",
+              "alt": "La Gradiva | Official film still",
+              "caption": "La Gradiva | Official film still",
+              "fullWidth": true
             },
             {
               "type": "paragraph",
@@ -487,9 +522,10 @@
               "align": "center",
               "bold": false,
               "italic": false,
-              "src": "/uploads/cannes-2026-moulin-poster.webp",
-              "alt": "Moulin | Poster",
-              "caption": "Moulin | Poster"
+              "src": "/uploads/cannes-2026-moulin-still-1.webp",
+              "alt": "Moulin | Film still",
+              "caption": "Moulin | Film still",
+              "fullWidth": true
             },
             {
               "type": "paragraph",
@@ -524,7 +560,8 @@
               "italic": false,
               "src": "/uploads/cannes-2026-moulin-still.webp",
               "alt": "Moulin | Film still",
-              "caption": "Moulin | Film still"
+              "caption": "Moulin | Film still",
+              "fullWidth": true
             },
             {
               "type": "paragraph",
@@ -549,9 +586,14 @@
               "align": "center",
               "bold": false,
               "italic": false,
-              "src": "/uploads/cannes-2026-garance-poster.webp",
-              "alt": "Garance | Poster",
-              "caption": "Garance | Poster"
+              "src": "/uploads/cannes-2026-garance-still.webp",
+              "alt": "Garance | Film still",
+              "caption": "Garance | Film still",
+              "fullWidth": true,
+              "crop": {
+                "aspectRatio": 2.39,
+                "positionY": 20
+              }
             },
             {
               "type": "paragraph",
@@ -584,9 +626,13 @@
               "align": "center",
               "bold": false,
               "italic": false,
-              "src": "/uploads/cannes-2026-hope-poster.webp",
-              "alt": "Hope | Poster",
-              "caption": "Hope | Poster"
+              "src": "/uploads/cannes-2026-hope-forest.webp",
+              "alt": "Hope | A man on horseback in the forest",
+              "caption": "Hope | Film still",
+              "fullWidth": true,
+              "crop": {
+                "aspectRatio": 2.39
+              }
             },
             {
               "type": "paragraph",
@@ -611,9 +657,26 @@
               "align": "center",
               "bold": false,
               "italic": false,
-              "src": "/uploads/cannes-2026-hope-still.webp",
-              "alt": "Hope | Film still",
-              "caption": "Hope | Film still"
+              "src": "/uploads/cannes-2026-hope-phone.webp",
+              "alt": "Hope | A man making a phone call",
+              "caption": "Hope | Film still",
+              "fullWidth": true,
+              "crop": {
+                "aspectRatio": 2.39,
+                "positionX": 57
+              },
+              "additionalImages": [
+                {
+                  "src": "/uploads/cannes-2026-hope-aim.webp",
+                  "alt": "Hope | A woman aiming from behind a car door",
+                  "positionX": 51
+                },
+                {
+                  "src": "/uploads/cannes-2026-hope-officer.webp",
+                  "alt": "Hope | A police officer holding a shotgun",
+                  "positionX": 43
+                }
+              ]
             },
             {
               "type": "h2",
@@ -663,9 +726,10 @@
               "align": "center",
               "bold": false,
               "italic": false,
-              "src": "/uploads/cannes-2026-gradiva-poster.webp",
-              "alt": "《行走之人》｜海報",
-              "caption": "《行走之人》｜海報"
+              "src": "/uploads/cannes-2026-gradiva-official-still.webp",
+              "alt": "《行人之人》官方劇照",
+              "caption": "《行人之人》官方劇照",
+              "fullWidth": true
             },
             {
               "type": "paragraph",
@@ -698,9 +762,10 @@
               "align": "center",
               "bold": false,
               "italic": false,
-              "src": "/uploads/cannes-2026-gradiva-still.webp",
-              "alt": "《行走之人》｜劇照",
-              "caption": "《行走之人》｜劇照"
+              "src": "/uploads/cannes-2026-gradiva-official-still-2.webp",
+              "alt": "《行走之人》官方劇照",
+              "caption": "《行走之人》官方劇照",
+              "fullWidth": true
             },
             {
               "type": "paragraph",
@@ -741,9 +806,10 @@
               "align": "center",
               "bold": false,
               "italic": false,
-              "src": "/uploads/cannes-2026-moulin-poster.webp",
-              "alt": "《穆蘭》｜海報",
-              "caption": "《穆蘭》｜海報"
+              "src": "/uploads/cannes-2026-moulin-still-1.webp",
+              "alt": "《穆蘭》｜劇照",
+              "caption": "《穆蘭》｜劇照",
+              "fullWidth": true
             },
             {
               "type": "paragraph",
@@ -778,7 +844,8 @@
               "italic": false,
               "src": "/uploads/cannes-2026-moulin-still.webp",
               "alt": "《穆蘭》｜劇照",
-              "caption": "《穆蘭》｜劇照"
+              "caption": "《穆蘭》｜劇照",
+              "fullWidth": true
             },
             {
               "type": "paragraph",
@@ -803,9 +870,14 @@
               "align": "center",
               "bold": false,
               "italic": false,
-              "src": "/uploads/cannes-2026-garance-poster.webp",
-              "alt": "《嘉朗斯》｜海報",
-              "caption": "《嘉朗斯》｜海報"
+              "src": "/uploads/cannes-2026-garance-still.webp",
+              "alt": "《嘉朗斯》｜劇照",
+              "caption": "《嘉朗斯》｜劇照",
+              "fullWidth": true,
+              "crop": {
+                "aspectRatio": 2.39,
+                "positionY": 20
+              }
             },
             {
               "type": "paragraph",
@@ -838,9 +910,13 @@
               "align": "center",
               "bold": false,
               "italic": false,
-              "src": "/uploads/cannes-2026-hope-poster.webp",
-              "alt": "《希望》｜海報",
-              "caption": "《希望》｜海報"
+              "src": "/uploads/cannes-2026-hope-forest.webp",
+              "alt": "《希望》｜林中騎馬的男子",
+              "caption": "《希望》｜劇照",
+              "fullWidth": true,
+              "crop": {
+                "aspectRatio": 2.39
+              }
             },
             {
               "type": "paragraph",
@@ -865,9 +941,26 @@
               "align": "center",
               "bold": false,
               "italic": false,
-              "src": "/uploads/cannes-2026-hope-still.webp",
-              "alt": "《希望》｜劇照",
-              "caption": "《希望》｜劇照"
+              "src": "/uploads/cannes-2026-hope-phone.webp",
+              "alt": "《希望》｜打電話的男子",
+              "caption": "《希望》｜劇照",
+              "fullWidth": true,
+              "crop": {
+                "aspectRatio": 2.39,
+                "positionX": 57
+              },
+              "additionalImages": [
+                {
+                  "src": "/uploads/cannes-2026-hope-aim.webp",
+                  "alt": "《希望》｜在車門後瞄準的女子",
+                  "positionX": 51
+                },
+                {
+                  "src": "/uploads/cannes-2026-hope-officer.webp",
+                  "alt": "《希望》｜持槍的警察",
+                  "positionX": 43
+                }
+              ]
             },
             {
               "type": "h2",

@@ -92,6 +92,7 @@ dialog{padding:0;border:1px solid #514b50;background:#f8f5e9;color:inherit;max-w
 .reading-card-cover { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 .reading-card .micro { font-size: 10px; letter-spacing: .06em; margin-top: 9px; }
 .reading-card .micro:first-child { margin-top: 0; }
+.article-number { white-space: nowrap; }
 .reading-card h3 { font-size: 16px; font-weight: 400; line-height: 1.5; margin: 5px 0 0; overflow-wrap: anywhere; text-wrap: balance; }
 .reading-card h3.has-leading-bracket { text-indent: -.45em; }
 .reading-card p {

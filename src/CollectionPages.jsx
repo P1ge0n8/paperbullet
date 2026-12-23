@@ -89,7 +89,7 @@ function ReadingCards({items,base,navigate,sample=false}) {
       onError={preview ? event => {
        if (event.currentTarget.getAttribute('src') !== originalCover) event.currentTarget.src = originalCover;
       } : undefined}/>}
-     <span className="micro red">{[sample ? t('sampleArticle') : article.category, year, article.number].filter(Boolean).join(' / ')}</span>
+     <span className="micro red">{[sample ? t('sampleArticle') : article.category, year].filter(Boolean).join(' / ')} / <span className="article-number">{article.number}</span></span>
      <h3 className={title.startsWith('《') ? 'has-leading-bracket' : undefined}>{title}</h3>
      {article.subtitle&&<p>{article.subtitle}</p>}
     </a>

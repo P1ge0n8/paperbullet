@@ -165,9 +165,22 @@ test('title and image styling rejects unsafe, nonnumeric and out-of-range settin
   assert.throws(()=>validateContent(documentWith({articles:[{...article,coverStyle}]})),error=>error.status===400);
  }
  assert.doesNotThrow(()=>validateContent(documentWith({articles:[{...article,titleStyle:{fontSize:null},subtitleStyle:{fontSize:12,bold:false,italic:true,align:'center'},coverStyle:{width:100,maxHeight:null,align:'right'}}]})));
- for(const number of [6,'0123456789012','006a'])assert.throws(()=>validateContent(documentWith({articles:[{...article,number}]})),error=>error.status===400);
+ for(const number of [6,'0123456789012','006a','PB--006','PB-CANNES-','PB-CANNES-006a'])assert.throws(()=>validateContent(documentWith({articles:[{...article,number}]})),error=>error.status===400);
+ assert.doesNotThrow(()=>validateContent(documentWith({articles:[{...article,number:'PB-CANNES-006'}]})));
  for(const invalid of [null,{...block,type:'image',src:'/assets/podcast-cover.png',alt:'',caption:'',width:0},{...block,type:'image',src:'/assets/podcast-cover.png',alt:'',caption:'',maxHeight:'600'}]) {
   assert.throws(()=>validateContent(documentWith({articles:[{...article,blocks:[invalid]}]})),error=>error.status===400);
+ }
+});
+
+test('image strips use local images, a shared frame and individual crop positions', () => {
+ const image={...block,type:'image',src:'/uploads/one.webp',alt:'第一张',caption:'剧照',crop:{aspectRatio:2.39,positionX:57},
+  additionalImages:[{src:'/uploads/two.webp',alt:'第二张',positionX:43},{src:'/uploads/three.webp',alt:'第三张',positionX:51}]};
+ const check=value=>validateContent(documentWith({articles:[{...article,blocks:[value]}]}));
+ assert.doesNotThrow(()=>check(image));
+ for(const patch of [{crop:undefined},{crop:{aspectRatio:0}},{additionalImages:[null]},
+  {additionalImages:[{src:'https://example.org/image.png',alt:'external'}]},
+  {additionalImages:[{...image.additionalImages[0],positionX:101}]}]){
+  assert.throws(()=>check({...image,...patch}),error=>error.status===400);
  }
 });
 

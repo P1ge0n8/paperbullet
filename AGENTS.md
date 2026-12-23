@@ -89,7 +89,9 @@ Optically center PAPERBULLET beneath the Chinese name with a slight rightward co
 
 The user finds full-column posters too tall and wants the next paragraph to appear sooner. Size article images in proportion to the viewport, preserve their complete aspect ratios, and center them within the text column.
 
-Collection article lists use small square cover cards like the podcast grid. Under each cover, show the category, publication year, and article number in red, then the black title without a repeated category prefix, then the original muted introduction. The Cannes article is number 006, displayed as 戛纳专栏2026 / 006 above 《希望》的另一面. Use a smaller title and visually align its leading book-title bracket with the text above and below. Omit reading time and the arrow from these cards.
+For 戛纳专栏｜《希望》的另一面, the static banner with two red dots on the eyes and the film stills span the full text column. Frame Garance at 2.39:1 to match Moulin, keeping the woman's head and her shadow visible. Hope uses the forest still followed by a single 2.39:1 strip of three equal panels (telephone, woman aiming, officer), with no gaps. Link each panel to its uncropped original.
+
+Collection article lists use small square cover cards like the podcast grid. Under each cover, show the category, publication year, and article number in red, then the black title without a repeated category prefix, then the original muted introduction. Use PB-CANNES-006 for 《希望》的另一面 in the list and reader. Display a complete PB identifier once without an extra prefix. Use a smaller title and visually align its leading book-title bracket with the text above and below. Omit reading time and the arrow from these cards.
 
 ## Unified editorial workspace — 2026-11-21
 

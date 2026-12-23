@@ -8,6 +8,12 @@
   --preview-height: min(32svh, 248px);
   margin-bottom: 20px;
 }
+.reading-image[data-strip] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.reading-image[data-strip] .reading-image__link { width: 100%; }
 .reading-image__link {
   position: relative;
   display: block;

@@ -30,6 +30,16 @@ function validImageSize(style) {
  return (style.width===undefined||integerBetween(style.width,20,100))
   &&(style.maxHeight===undefined||style.maxHeight===null||integerBetween(style.maxHeight,120,1200));
 }
+function validCropPosition(image) {
+ return [image.positionX,image.positionY].every(p=>p===undefined||(Number.isFinite(p)&&p>=0&&p<=100));
+}
+function validImageLayout({crop,additionalImages}) {
+ if(crop===undefined)return additionalImages===undefined;
+ if(!object(crop)||!Number.isFinite(crop.aspectRatio)||crop.aspectRatio<=0||!validCropPosition(crop))return false;
+ return additionalImages===undefined||(Array.isArray(additionalImages)&&additionalImages.every(
+  image=>object(image)&&safeImage(image.src)&&text(image.alt,400)&&validCropPosition(image)
+ ));
+}
 function validCoverStyle(style) {
  if(style===undefined)return true;
  return object(style)&&!Object.keys(style).some(key=>!['width','maxHeight','align'].includes(key))
@@ -85,7 +95,7 @@ export function validateContent(value) {
   if(a.sourceImage!==undefined&&a.sourceImage!==''&&(!safeImage(a.sourceImage)||!a.sourceImage.startsWith('/uploads/')))fail('原图必须来自本地上传图片。');
   if(a.sourceTranscript!==undefined&&!text(a.sourceTranscript,500000))fail('原图完整转录格式不正确或长度超过 50 万字。');
   if(!(archived && a.collection==='')&&!collectionIds.has(a.collection))fail('文章所属栏目不存在。删除或更改栏目之前，请先将文章移至其他栏目。');
-  if(a.number!==undefined&&a.number!==''&&!(typeof a.number==='string'&&/^\d{1,12}$/.test(a.number)))fail('文章编号请使用最多 12 位数字，或留空自动编号。');
+  if(a.number!==undefined&&a.number!==''&&!(typeof a.number==='string'&&/^(?:PB-[A-Z]{1,16}-)?\d{1,12}$/.test(a.number)))fail('文章编号可填 1–12 位数字，也可用 PB-CANNES-006 这样的格式，留空自动编号。');
   if(!validTextStyle(a.titleStyle)||!validTextStyle(a.subtitleStyle))fail('标题排版格式不正确：字号应为 12–80 的整数。');
   if(!validCoverStyle(a.coverStyle))fail('封面排版格式不正确：宽度应为 20–100%，高度应为 120–1200px。');
   if(a.publishedAt!==''&&!validDate(a.publishedAt))fail('文章日期格式不正确。');
@@ -102,6 +112,7 @@ export function validateContent(value) {
    if(b.type==='image'&&(!safeImage(b.src)||!text(b.alt,400)||!text(b.caption,1000)))fail('请选择正文图片并检查说明。');
    if(b.imageText!==undefined&&(b.type!=='image'||!text(b.imageText,100000)))fail('图内文字格式不正确或长度超过 10 万字。');
    if(b.type==='image'&&!validImageSize(b))fail('正文图片宽度应为 20–100%，高度应为 120–1200px。');
+   if(b.type==='image'&&!validImageLayout(b))fail('请检查图片的裁切比例、取景位置和拼图素材。');
    if(b.type==='link'&&!safeLink(b.href))fail('链接必须以 https:// 或 http:// 开头。');
   }
   if(a.status==='published'&&!allBlocks.some(b=>b.type==='image'||b.text.trim()))fail('发布文章前请填写文章内容。');

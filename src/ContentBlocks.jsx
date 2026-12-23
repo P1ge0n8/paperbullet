@@ -31,18 +31,33 @@ const imageLinkLabels = {
 };
 
 export function ReaderImage({src, alt='', format={}, locale='zh-CN', cover=false}) {
- const url=contentAsset(src);
  const label=imageLinkLabels[locale] || imageLinkLabels['zh-CN'];
+ const fullWidth = format.fullWidth === true;
+ const {aspectRatio, positionX, positionY} = format.crop || {};
+ const photos = [{src, alt, positionX, positionY}, ...(format.additionalImages || [])];
+ const cropped = Number.isFinite(aspectRatio) && aspectRatio > 0;
  const dimensions={
+  // Existing inline percentages refer to the compact media column.
+  width: fullWidth || (cover && format.width) ? '100%' : undefined,
+  '--preview-height': fullWidth ? 'none' : undefined,
   '--image-width': format.width ? `${format.width}%` : undefined,
   '--image-max-height': format.maxHeight ? `${format.maxHeight}px` : undefined,
  };
- return <div className={cover?'reading-image reading-image--cover':'reading-image'} data-align={format.align||'center'} style={dimensions}>
-  <a className="reading-image__link" href={url} target="_blank" rel="noopener noreferrer"
-     title={label} aria-label={alt ? `${label} · ${alt}` : label}>
-   <img className="reading-image__photo" src={url} alt={alt} loading={cover?'eager':'lazy'} decoding="async"/>
-   <ArrowsOutSimple className="reading-image__zoom" size={15} aria-hidden="true"/>
-  </a>
+ return <div className={cover?'reading-image reading-image--cover':'reading-image'} data-align={format.align||'center'} data-strip={photos.length>1 || undefined} style={dimensions}>
+  {photos.map(photo=>{
+   const url=contentAsset(photo.src);
+   const cropStyle = cropped ? {
+    width: '100%',
+    aspectRatio: aspectRatio / photos.length,
+    objectFit: 'cover',
+    objectPosition: `${photo.positionX ?? 50}% ${photo.positionY ?? 50}%`,
+   } : undefined;
+   return <a key={url} className="reading-image__link" href={url} target="_blank" rel="noopener noreferrer"
+      title={label} aria-label={photo.alt ? `${label} · ${photo.alt}` : label}>
+    <img className="reading-image__photo" style={cropStyle} src={url} alt={photo.alt} loading={cover?'eager':'lazy'} decoding="async"/>
+    <ArrowsOutSimple className="reading-image__zoom" size={15} aria-hidden="true"/>
+   </a>;
+  })}
  </div>;
 }
 
