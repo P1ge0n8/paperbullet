@@ -5,6 +5,7 @@ import {contacts} from '../src/contacts.js';
 import { PDFDocument, PDFName } from 'pdf-lib';
 import { inflateSync } from 'node:zlib';
 import { createPageImagePdf } from '../src/article-pdf-document.js';
+import { photoCrop, photoPlacement } from '../src/article-pdf-layout.js';
 import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -17,6 +18,30 @@ test('article URLs resolve; unknown content falls back safely',()=>{
 });
 test('only verified podcast destination is enabled',()=>{
  assert.deepEqual(contacts.filter(c=>c.url).map(c=>c.url),['https://www.xiaoyuzhoufm.com/podcast/68c436b4de7cd32c37b1c4a8']);
+});
+
+test('PDF photos keep the same crop and continue exactly once across bands', () => {
+ const photo = {left:20, top:920, right:700, bottom:1200};
+ assert.deepEqual(photoPlacement(photo,2,0,2048),[40,1840,1360,560]);
+ assert.deepEqual(photoPlacement(photo,2,2048,2048),[40,-208,1360,560]);
+ assert.equal(photoPlacement(photo,2,4096,2048),null);
+ assert.equal(photoPlacement({...photo,bottom:1024},2,2048,2048),null);
+ assert.equal(photoPlacement({...photo,top:1024},2,0,2048),null);
+ assert.deepEqual(photoCrop(1620,1080,810,340,'cover','50% 20%'),[0,80,1620,680]);
+ assert.deepEqual(photoCrop(1080,720,270,340,'contain','50% 50%'),[0,0,1080,720]);
+});
+
+test('PDF triptychs retain independent crops and share pixel edges at mobile and desktop widths', () => {
+ for(const width of [350,677,680]){
+  const boxes=[0,1,2].map(i=>photoPlacement({left:20+i*width/3, right:20+(i+1)*width/3, top:80, bottom:80+width/2.39},2,0,2048));
+  for(let i=0;i<2;i++)assert.equal(boxes[i][0]+boxes[i][2],boxes[i+1][0]);
+  assert.equal(boxes[2][0]+boxes[2][2],2*(20+width));
+ }
+ for(const x of [57,51,43]){
+  const crop=photoCrop(1080,720,290,360,'cover',x+'% 50%');
+  assert.equal(Math.round(crop[0]),5*x);
+  assert.deepEqual(crop.slice(1),[0,580,720]);
+ }
 });
 
 test('long-image PDF preserves the full page ratio and places consecutive JPEG tiles edge to edge', async () => {
