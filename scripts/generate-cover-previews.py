@@ -29,6 +29,11 @@ def main():
         original = (public / cover.lstrip("/")).resolve()
         if not original.is_relative_to(public) or not original.is_file():
             continue
+        # Keep approved square artwork beside the reader banner instead of cropping it.
+        square = original.with_suffix(".square.webp")
+        if square.is_file():
+            current[cover] = "/" + square.relative_to(public).as_posix()
+            continue
         with Image.open(original) as image:
             oriented = ImageOps.exif_transpose(image)
             # Match the list's centered square cover without upscaling small sources.
